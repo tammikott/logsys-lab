@@ -1,0 +1,12 @@
+[Unit]
+Description=LogClient
+After=network.target rsyslog-server.service
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/rsyslogd -n -i /var/run/rsyslog-client.pid -f /etc/rsyslog-client.conf
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
